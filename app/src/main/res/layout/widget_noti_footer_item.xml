@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_footer_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end|center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <ImageButton
+        android:id="@+id/btn_history"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/widget_history_cd"
+        android:padding="6dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_history" />
+
+    <ImageButton
+        android:id="@+id/btn_refresh"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="4dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/widget_refresh_cd"
+        android:padding="6dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_refresh" />
+
+    <TextView
+        android:id="@+id/btn_clear_all"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_clear_all_pill"
+        android:gravity="center"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:text="@string/widget_clear_all"
+        android:textColor="@color/widget_accent_on_container"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+</LinearLayout>

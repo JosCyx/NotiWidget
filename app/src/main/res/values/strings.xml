@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NotiWidget</string>
+    <string name="widget_name">Notificaciones Material You</string>
+    <string name="widget_description">Panel desplazable de notificaciones activas en memoria local</string>
+    <string name="widget_header_title">Notificaciones</string>
+    <string name="widget_refresh_cd">Actualizar notificaciones</string>
+    <string name="widget_history_cd">Historial de notificaciones</string>
+    <string name="widget_dismiss_cd">Descartar notificación</string>
+    <string name="widget_clear_all">Limpiar todo</string>
+    <string name="widget_empty_title">Sin notificaciones pendientes</string>
+    <string name="widget_empty_subtitle">Las nuevas alertas aparecerán aquí automáticamente</string>
+    <string name="noti_hidden_title">Notificación oculta</string>
+    <string name="noti_hidden_text">Desbloquea para ver el contenido</string>
+
+    <string name="main_title">NotiWidget</string>
+    <string name="main_subtitle">Widget local de notificaciones con Material You. Sin permisos de red ni almacenamiento en disco.</string>
+    <string name="status_connected">Servicio conectado y escuchando</string>
+    <string name="status_disconnected">Servicio desconectado</string>
+    <string name="status_permission_missing">Falta habilitar Acceso a notificaciones</string>
+    <string name="status_count_format">Notificaciones activas en memoria: %1$d</string>
+
+    <string name="style_section_title">Personalización del widget</string>
+    <string name="style_container_opacity_format">Opacidad del fondo: %1$d%%</string>
+    <string name="style_card_opacity_format">Opacidad de las tarjetas: %1$d%%</string>
+    <string name="style_show_header">Mostrar encabezado (título y contador)</string>
+    <string name="style_auto_dismiss">Auto-descartar notificación al abrirla</string>
+    <string name="style_hide_system">Ocultar notificaciones técnicas del sistema</string>
+    <string name="style_hide_locked">Ocultar contenido con pantalla bloqueada</string>
+    <string name="style_show_history">Mostrar botón de historial</string>
+    <string name="style_show_refresh">Mostrar botón de actualizar</string>
+    <string name="style_show_clear_all">Mostrar botón de limpiar todo</string>
+    <string name="battery_required_for_lock_privacy">Recomendado: desactiva la optimización de batería (paso 3) para que el bloqueo/desbloqueo automático funcione siempre.</string>
+
+    <string name="btn_restricted_settings">1. Permitir ajustes restringidos</string>
+    <string name="btn_restricted_desc">Si instalaste por APK/ADB, abre Información de la app → menú ⋮ → Permitir ajustes restringidos.</string>
+    <string name="btn_notification_access">2. Acceso a notificaciones</string>
+    <string name="btn_notification_desc">Activa NotiWidget para leer las notificaciones activas en tiempo real.</string>
+    <string name="btn_battery_optimization">3. Ignorar optimización de batería</string>
+    <string name="btn_battery_desc">Evita que Android cierre el servicio en segundo plano cuando la pantalla está bloqueada.</string>
+    <string name="battery_already_ignored">La optimización de batería ya está desactivada para NotiWidget.</string>
+
+    <string name="error_log_title">Registro de errores</string>
+    <string name="error_log_empty">Sin errores registrados (0 entradas)</string>
+    <string name="error_log_count_format">Entradas registradas: %1$d</string>
+    <string name="error_log_btn_view">Ver log</string>
+    <string name="error_log_btn_copy">Copiar</string>
+    <string name="error_log_btn_clear">Limpiar</string>
+    <string name="error_log_dialog_empty">No hay errores registrados.</string>
+    <string name="error_log_copied">Log copiado al portapapeles.</string>
+    <string name="error_log_cleared">Registro de errores limpiado.</string>
+</resources>
