@@ -114,7 +114,7 @@ Desde `MainActivity` puedes ajustar en tiempo real todos los widgets añadidos:
 - **Mostrar encabezado** (título y contador de notificaciones).
 - **Auto-descartar notificación al abrirla** (se omite si la pantalla está bloqueada o si el lanzamiento falla).
 - **Ocultar notificaciones técnicas del sistema** (`android` y `com.android.systemui`).
-- **Ocultar contenido con pantalla bloqueada** (aplica al widget de pantalla de bloqueo).
+- **Ocultar contenido con pantalla bloqueada** (activado por defecto; aplica al widget de pantalla de bloqueo).
 - **Visibilidad individual de botones del pie:** mostrar u ocultar por separado **Historial**, **Actualizar** y **Limpiar todo**.
 - **Registro de errores:** botones para ver, copiar o limpiar el log local de fallos.
 

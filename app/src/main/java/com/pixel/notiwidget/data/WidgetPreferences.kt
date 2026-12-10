@@ -54,7 +54,7 @@ object WidgetPreferences {
     }
 
     fun hideContentWhenLocked(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_HIDE_LOCKED, false)
+        prefs(context).getBoolean(KEY_HIDE_LOCKED, true)
 
     fun setHideContentWhenLocked(context: Context, value: Boolean) {
         prefs(context).edit().putBoolean(KEY_HIDE_LOCKED, value).apply()
