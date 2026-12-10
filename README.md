@@ -19,7 +19,7 @@ El proyecto nació para mantener limpia la pantalla de bloqueo principal en un G
 ## Privacidad y seguridad
 
 - **Cero permisos de red:** `android.permission.INTERNET` y `android.permission.ACCESS_NETWORK_STATE` están excluidos del `AndroidManifest.xml`. El workflow de integración continua audita tanto el manifiesto fusionado como el binario compilado con `aapt2 dump permissions`.
-- **Permiso único declarado:** `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, utilizado únicamente para abrir el ajuste que evita que el sistema suspenda o congele el servicio de escucha de notificaciones.
+- **Permisos declarados en el manifiesto:** únicamente `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `android.permission.FOREGROUND_SERVICE` y `android.permission.FOREGROUND_SERVICE_SPECIAL_USE`, para abrir el ajuste de batería y ejecutar la protección silenciosa contra el congelador de aplicaciones. No solicita `POST_NOTIFICATIONS` ni permisos de red.
 - **Almacenamiento estrictamente local en memoria:** las notificaciones activas, íconos escalados y `PendingIntent` viven solo en memoria RAM mientras están vigentes y se limpian al descartarse o desconectarse el servicio. No existen bases de datos de mensajes ni telemetría.
 - **Aislamiento de acciones internas:** el receptor público del widget (`NotiWidgetProvider`) únicamente acepta `android.appwidget.action.APPWIDGET_UPDATE`. Todas las acciones internas (abrir notificación, descartar ítem, limpiar todo, actualizar lista, abrir historial) se enrutan a `WidgetActionReceiver`, declarado con `android:exported="false"`.
 - **Registro local de errores:** `AppErrorLogger` guarda hasta 150 líneas de diagnóstico en el archivo privado `notiwidget_errors.log` para facilitar la depuración desde la propia app (ver, copiar o limpiar), sin salir del dispositivo.
@@ -42,7 +42,7 @@ app/src/main/java/com/pixel/notiwidget/
 │   └── WidgetPreferences.kt             # Preferencias de estilo, privacidad y visibilidad de botones
 ├── service/
 │   ├── NotiListenerService.kt           # NotificationListenerService + receptor de bloqueo/desbloqueo
-│   ├── LockStateKeepAliveService.kt     # Servicio ligero START_STICKY contra el congelador de Android
+│   ├── LockStateKeepAliveService.kt     # Foreground Service specialUse silencioso contra el congelador
 │   └── NotificationFilter.kt            # Lógica pura de filtrado, ordenación y extracción de cuerpo
 ├── widget/
 │   ├── NotiWidgetProvider.kt            # Construye RemoteViews, diferencia bloqueo vs inicio y envía IPC
@@ -62,7 +62,7 @@ app/src/main/java/com/pixel/notiwidget/
 
 2. **Privacidad en pantalla de bloqueo sin congelamiento:**
    - En Android 16/17, el congelador de aplicaciones (`CachedAppOptimizer`) puede suspender procesos enlazados únicamente por `NotificationListenerService` tras unos segundos de inactividad y descartar broadcasts como `ACTION_SCREEN_OFF` / `ACTION_SCREEN_ON`.
-   - Cuando la opción *Ocultar contenido con pantalla bloqueada* está activa, `LockStateKeepAliveService` mantiene el proceso activo (sin notificación permanente en barra ni permisos extra) para recibir `ACTION_SCREEN_OFF`, `ACTION_SCREEN_ON` y `ACTION_USER_PRESENT` en tiempo real.
+   - Cuando la opción *Ocultar contenido con pantalla bloqueada* está activa, `LockStateKeepAliveService` se ejecuta como Foreground Service de tipo `specialUse` (`oom_adj=200`) con canal silencioso (`IMPORTANCE_MIN`, `VISIBILITY_SECRET`) y sin permiso `POST_NOTIFICATIONS`. Así evita de forma permanente el congelamiento del sistema sin mostrar íconos en la barra de estado, mientras su estado activo se consulta directamente dentro de `MainActivity`.
    - Tras `ACTION_SCREEN_ON`, un sondeo adaptativo en el hilo principal (350 ms durante los primeros 3 s y 700 ms hasta completar 30 s) detecta automáticamente el desbloqueo facial incluso si el usuario permanece en la pantalla de bloqueo sin deslizar al escritorio.
    - `NotiWidgetProvider` consulta `AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY` en cada instancia del widget para redactar únicamente el widget alojado en `keyguard` (`WIDGET_CATEGORY_KEYGUARD`) sin ocultar el widget de la pantalla de inicio (`WIDGET_CATEGORY_HOME_SCREEN`).
 

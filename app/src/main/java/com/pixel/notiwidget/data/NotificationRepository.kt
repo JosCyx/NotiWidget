@@ -20,6 +20,9 @@ object NotificationRepository {
     private val _isListenerConnected = MutableStateFlow(false)
     val isListenerConnected: StateFlow<Boolean> = _isListenerConnected.asStateFlow()
 
+    private val _isKeepAliveRunning = MutableStateFlow(false)
+    val isKeepAliveRunning: StateFlow<Boolean> = _isKeepAliveRunning.asStateFlow()
+
     private val forceRedacted = AtomicBoolean(false)
     private val itemCache = ConcurrentHashMap<String, NotificationItem>()
     private val stableIds = ConcurrentHashMap<String, Long>()
@@ -56,6 +59,10 @@ object NotificationRepository {
             stableIds.clear()
             updateAll(emptyList())
         }
+    }
+
+    fun setKeepAliveRunning(running: Boolean) {
+        _isKeepAliveRunning.value = running
     }
 
     fun setForceRedacted(value: Boolean) {

@@ -19,6 +19,12 @@
     <string name="status_disconnected">Servicio desconectado</string>
     <string name="status_permission_missing">Falta habilitar Acceso a notificaciones</string>
     <string name="status_count_format">Notificaciones activas en memoria: %1$d</string>
+    <string name="keepalive_channel_name">Protección en pantalla de bloqueo</string>
+    <string name="keepalive_noti_title">NotiWidget activo</string>
+    <string name="keepalive_noti_text">Escuchando estado de bloqueo en segundo plano</string>
+    <string name="status_keepalive_active">Protección anti-congelamiento: Activa (en primer plano)</string>
+    <string name="status_keepalive_inactive">Protección anti-congelamiento: Inactiva (revisa batería o reabre la app)</string>
+    <string name="status_keepalive_disabled">Protección anti-congelamiento: Desactivada</string>
 
     <string name="style_section_title">Personalización del widget</string>
     <string name="style_container_opacity_format">Opacidad del fondo: %1$d%%</string>

@@ -11,8 +11,8 @@ android {
         applicationId = "com.pixel.notiwidget"
         minSdk = 34
         targetSdk = 37
-        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 2
-        versionName = (project.findProperty("versionName") as String?) ?: "1.0.1"
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 3
+        versionName = (project.findProperty("versionName") as String?) ?: "1.0.2"
     }
 
     buildTypes {

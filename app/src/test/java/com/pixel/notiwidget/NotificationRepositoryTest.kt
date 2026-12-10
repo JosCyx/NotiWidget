@@ -16,6 +16,7 @@ class NotificationRepositoryTest {
     fun tearDown() {
         NotificationRepository.setConnected(false)
         NotificationRepository.setForceRedacted(false)
+        NotificationRepository.setKeepAliveRunning(false)
     }
 
     @Test
@@ -70,6 +71,15 @@ class NotificationRepositoryTest {
         NotificationRepository.setConnected(false)
         val id1AfterDisconnect = NotificationRepository.stableIdForKey("k1")
         assertTrue(id1AfterDisconnect > id2)
+    }
+
+    @Test
+    fun keepAliveRunningStateTogglesCleanly() {
+        assertFalse(NotificationRepository.isKeepAliveRunning.value)
+        NotificationRepository.setKeepAliveRunning(true)
+        assertTrue(NotificationRepository.isKeepAliveRunning.value)
+        NotificationRepository.setKeepAliveRunning(false)
+        assertFalse(NotificationRepository.isKeepAliveRunning.value)
     }
 
     private fun sampleItem(key: String, appName: String, title: String) = NotificationItem(

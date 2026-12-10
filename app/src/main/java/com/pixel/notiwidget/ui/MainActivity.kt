@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvStatus: TextView
     private lateinit var tvCount: TextView
+    private lateinit var tvKeepAliveStatus: TextView
     private lateinit var tvErrorLogCount: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,6 +59,7 @@ class MainActivity : AppCompatActivity() {
 
         tvStatus = findViewById(R.id.tv_listener_status)
         tvCount = findViewById(R.id.tv_active_count)
+        tvKeepAliveStatus = findViewById(R.id.tv_keepalive_status)
         tvErrorLogCount = findViewById(R.id.tv_error_log_count)
 
         setupStyleControls()
@@ -69,10 +71,12 @@ class MainActivity : AppCompatActivity() {
                 combine(
                     NotificationRepository.isListenerConnected,
                     NotificationRepository.notifications,
-                ) { connected, list -> connected to list.size }
-                    .collect { (connected, count) ->
-                        renderStatus(connected, count)
-                    }
+                    NotificationRepository.isKeepAliveRunning,
+                ) { connected, list, keepAlive ->
+                    Triple(connected, list.size, keepAlive)
+                }.collect { (connected, count, keepAlive) ->
+                    renderStatus(connected, count, keepAlive)
+                }
             }
         }
     }
@@ -272,6 +276,7 @@ class MainActivity : AppCompatActivity() {
         renderStatus(
             connected = NotificationRepository.isListenerConnected.value,
             count = NotificationRepository.snapshot().size,
+            keepAliveRunning = NotificationRepository.isKeepAliveRunning.value,
         )
         renderErrorLogCount()
     }
@@ -281,7 +286,7 @@ class MainActivity : AppCompatActivity() {
         applyWidgetChanges()
     }
 
-    private fun renderStatus(connected: Boolean, count: Int) {
+    private fun renderStatus(connected: Boolean, count: Int, keepAliveRunning: Boolean) {
         val hasAccess = NotificationManagerCompat.getEnabledListenerPackages(this)
             .contains(packageName)
 
@@ -293,6 +298,13 @@ class MainActivity : AppCompatActivity() {
             },
         )
         tvCount.text = getString(R.string.status_count_format, count)
+        tvKeepAliveStatus.setText(
+            when {
+                !WidgetPreferences.hideContentWhenLocked(this) -> R.string.status_keepalive_disabled
+                keepAliveRunning -> R.string.status_keepalive_active
+                else -> R.string.status_keepalive_inactive
+            },
+        )
     }
 
     private fun renderErrorLogCount() {
